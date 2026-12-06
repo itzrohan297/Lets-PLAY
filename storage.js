@@ -1,5 +1,5 @@
 (function(g){
-const Store={k:'fluxlock.v1',def:{w:0,l:0,d:0,streak:0,hist:[],sound:true,diff:'medium',ach:{},daily:{}},
+const Store={k:'fluxlock.v1',def:{w:0,l:0,d:0,streak:0,hist:[],sound:true,diff:'beginner',ach:{},daily:{}},
 load(){try{return{...JSON.parse(JSON.stringify(this.def)),...JSON.parse(g.localStorage.getItem(this.k)||'{}')}}catch(e){return JSON.parse(JSON.stringify(this.def))}},
 save(s){try{g.localStorage.setItem(this.k,JSON.stringify(s))}catch(e){}}};
 const ACH=[['first','First victory'],['streak3','Three wins in a row'],['medium','Beat Medium AI'],['hard','Beat Hard AI'],['notok','Win without steering'],['comeback','Win after being behind']];

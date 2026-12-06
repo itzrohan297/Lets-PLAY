@@ -28,5 +28,5 @@ function best(s,o){const me=s.act,cx={n:0,h:0,tt:o.noTT?null:new Map(),dl:Date.n
  const c=FL.step(s,pick.a,false);
  if(!o.noReply&&c.status=='play'&&res.depth>1)out.reply=best(c,{depth:res.depth-1,ms:200,det:true,noReply:true}).action;
  return out}
-g.AI={best,ev,LEVELS:{easy:{depth:1,rand:.3,ms:200},medium:{depth:3,ms:500},hard:{depth:7,ms:900}}};
+g.AI={best,ev,LEVELS:{beginner:{depth:1,rand:.75,ms:100},easy:{depth:1,rand:.3,ms:200},medium:{depth:3,ms:500},hard:{depth:7,ms:900}}};
 })(typeof window!=='undefined'?window:globalThis);

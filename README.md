@@ -1,4 +1,6 @@
 # FLUXLOCK — Control the current. Control the game.
+**Two modes:** Simple Mode (default: no current, move one piece, walk into an enemy to push it) and Classic Mode (global current + steering tokens).
+
 A 5×5 two-player strategy game: move a piece, then a global **current** pushes every piece. Hold 2 of 3 energy points at the end of a round to win. Vanilla HTML/CSS/JS, fully offline, no libraries.
 
 **Repository:** _not yet pushed (no GitHub credentials were available when this was built)_ · **Live demo:** _not deployed yet_ — see "Deploy" below.
@@ -26,3 +28,8 @@ Random play is **not** symmetric: with starting current EAST Orange wins ~36% vs
 
 ## Known limitations
 Hard self-play sample is tiny; headless-Chromium smoke tests only (no real-device testing); daily challenge uses the device's local date; best-of-three and achievements track the human as Orange vs AI.
+
+## Simple Mode (added later)
+No current or tokens. Move one piece one step; moving into an enemy piece pushes it one cell if the cell behind is free. Win by holding 2 of 3 energy points at round end. Random-play sim (2000 games each): ~20
+## Simple Mode (added later)
+No current or tokens. Move one piece one step; moving into an enemy piece pushes it one cell if the cell behind is free. Win by holding 2 of 3 energy points at round end. Random-play sim (2000 games each): about 20% / 20% / 60% Orange / Cyan / draw, whoever starts. AI self-play (60 games, Medium v Medium) favoured Cyan 7/31/22, a second-mover edge under AI that is not fixed.

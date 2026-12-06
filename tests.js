@@ -42,6 +42,12 @@ t('statistics persist (localStorage)',()=>{const m={};g.localStorage={getItem:k=
 t('restart/rematch reproduce initial state',()=>JSON.stringify(FL.init())==JSON.stringify(FL.init(0,{})));
 if(typeof require!=='undefined'){t('offline: no external URLs in code',()=>{const fs=require('fs'),d=__dirname;return['index.html','style.css','engine.js','ai.js','game.js','tutorial.js','storage.js'].every(f=>!/https?:\/\//.test(fs.readFileSync(d+'/'+f,'utf8')))});
  t('responsive (static check only)',()=>{const fs=require('fs'),d=__dirname;return/viewport/.test(fs.readFileSync(d+'/index.html','utf8'))&&/aspect-ratio:1/.test(fs.readFileSync(d+'/style.css','utf8'))&&/max-width:520px/.test(fs.readFileSync(d+'/style.css','utf8'))})}
+
+t('simple mode: push legal, no pulse, no steering',()=>{const s=FL.init(0,{simple:1,p:[[1,2],[4,0],[2,2],[4,4]]});const l=FL.legal(s);const pu=l.find(a=>a.push===2);
+ if(!pu||!l.every(a=>a.steer==0))return false;const n=FL.apply(s,pu);return JSON.stringify(n.p[2])=='[3,2]'&&JSON.stringify(n.p[0])=='[2,2]'});
+t('simple mode: push blocked by wall/piece',()=>{const s=FL.init(0,{simple:1,p:[[3,2],[4,0],[4,2],[0,4]]});return!FL.legal(s).some(a=>a.push!==undefined)});
+t('simple mode: invariants over random playouts',()=>{for(let i=0;i<200;i++){let s=FL.init(0,{simple:1}),n=0;while(s.status=='play'&&n++<60){const l=FL.legal(s);s=FL.apply(s,l[Math.random()*l.length|0]);if(new Set(s.p.map(String)).size!=4)return false}if(s.status=='play')return false}return true});
+t('simple mode: AI legal',()=>{const s=FL.init(0,{simple:1});const r=AI.best(s,AI.LEVELS.medium);return FL.legal(s).some(a=>JSON.stringify(a)==JSON.stringify(r.action))});
 return R}
 function sim(n){const w=[0,0,0];for(let i=0;i<n;i++){let s=FL.init();while(s.status=='play'){const l=FL.legal(s);s=FL.step(s,l[Math.random()*l.length|0],false)}w[s.winner=='draw'?2:s.winner]++}return w}
 g.FLTests={run,sim};
